@@ -128,6 +128,10 @@ h1 { font: var(--title); letter-spacing: -0.03em; text-wrap: balance; }
 .body .links { display: flex; flex-wrap: wrap; gap: 0 32px; padding: 0; list-style: none; }
 .links a { display: inline-block; padding: 10px 0; }
 
+footer { padding: 24px max(var(--edge), (100% - 72rem) / 2); border-top: 1px solid rgb(58 33 20 / 0.18); background: var(--paper); color: #7a4a2e; font: 400 0.8125rem/1.5 Archivo, "Helvetica Neue", Arial, sans-serif; }
+footer p { max-width: 60rem; text-wrap: pretty; }
+footer p + p { margin-top: 4px; }
+
 @media (max-width: 860px) {
     .plain { grid-template-columns: minmax(0, 1fr); padding-block: 64px; }
     .plain h2 { position: static; }

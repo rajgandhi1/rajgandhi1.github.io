@@ -1,26 +1,7 @@
-// Smooth scrolling for navigation links and theme toggle
+// Active navigation link and theme toggle
 document.addEventListener('DOMContentLoaded', function() {
     // Get all navigation links
     const navLinks = document.querySelectorAll('.nav-link');
-    
-    // Add click event listeners for navigation
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            // Get the target section ID from href
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-            
-            if (targetSection) {
-                // Smooth scroll to target section
-                targetSection.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
-    });
     
     // Add active state to navigation based on scroll position
     window.addEventListener('scroll', function() {

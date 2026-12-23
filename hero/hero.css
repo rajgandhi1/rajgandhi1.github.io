@@ -1,0 +1,142 @@
+@font-face { font-family: Fell; src: url(vendor/fell.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Archivo; src: url(vendor/archivo.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+    --deep: #0d3140;
+    --cream: #fff4dc;
+    --gold: #ffc95c;
+    --ink: #06212d;
+    --paper: #ece3cf;
+    --umber: #3a2114;
+    --veil: linear-gradient(rgb(255 246 224 / 0.62), rgb(255 246 224 / 0.42) 62px, transparent 150px), linear-gradient(transparent 54%, rgb(7 38 48 / 0.68));
+    --edge: clamp(20px, 3.4vw, 60px);
+    /* The hero is set in Fell. It is small on its body, so its text is set larger than usual */
+    --title: 400 clamp(3rem, 7.6vw, 9rem)/0.9 Fell, Georgia, serif;
+    --heading: 400 clamp(1.9rem, 3.4vw, 3.6rem)/1.1 Fell, Georgia, serif;
+    --text: 400 1.375rem/1.4 Fell, Georgia, serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: var(--deep);
+    color: var(--cream);
+    font: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* As written, the menu sits below the picture. hero.js adds .live, which pins the stage and hands the scroll to the animation */
+.stage {
+    position: relative;
+    overflow: hidden;
+    background: var(--deep);
+}
+.live .hero { height: calc(100svh + 3.2 * 72vh); }       /* 3.2 scroll units, matching END in hero.js */
+.live .stage { position: sticky; top: 0; height: 100svh; background: var(--deep) url(img/sky_s.webp) center / cover; }
+
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s; }
+.ready canvas { opacity: 1; }
+.shade { position: absolute; inset: 0; background: var(--veil), url(img/sky_s.webp) center / cover; }
+.live .shade { background: var(--veil); }
+
+.bar {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px var(--edge);
+    font-size: 1.25rem;
+    color: var(--ink);
+}
+.bar a:focus-visible { outline-color: var(--ink); }
+.name { font-size: 1.6rem; line-height: 1; }
+.bar nav { display: flex; gap: 28px; }
+a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.bar a { text-decoration: none; padding: 10px 0; }
+.bar a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+.live .caption { position: absolute; opacity: 0; pointer-events: none; }
+.live .caption.on { pointer-events: auto; }
+.live .caption[data-in="-1"] { opacity: 1; }
+
+h1 { font: var(--title); letter-spacing: -0.03em; text-wrap: balance; }
+
+.lead { position: relative; min-height: 100svh; padding: 90px var(--edge) clamp(24px, 5svh, 52px); display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+.lead, .menu { text-shadow: 0 0 0.7em rgb(7 38 48 / 0.5); }
+.lead h1 { max-width: 8.6em; }
+.lead p { flex: 0 1 19em; padding-bottom: 0.5em; text-wrap: pretty; }
+
+.live .lead { inset: auto 0 0; }
+
+.menu { position: relative; background: var(--deep); padding: 40px var(--edge) clamp(24px, 5svh, 52px); display: flex; justify-content: space-between; align-items: baseline; gap: 24px 48px; }
+.live .menu { inset: auto 0 0; background: none; }
+.menu ul { list-style: none; display: flex; flex-wrap: wrap; }
+.pages { gap: 0 clamp(28px, 3.4vw, 60px); font: var(--heading); letter-spacing: -0.02em; }
+.elsewhere { gap: 0 28px; }
+.menu a { display: inline-block; text-decoration: none; transition: color 0.2s; }
+.elsewhere a { padding: 10px 0; }
+.menu a:is(:hover, :focus-visible) { color: var(--gold); }
+
+@media (max-aspect-ratio: 1/1) {
+    :root { --veil: linear-gradient(rgb(255 246 224 / 0.62), rgb(255 246 224 / 0.42) 62px, transparent 150px), linear-gradient(transparent 48%, rgb(7 38 48 / 0.5) 66%, rgb(7 38 48 / 0.72)); }
+    .lead { flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 0; }
+    h1 { font-size: min(14.5vw, 7rem); }
+    .lead p { flex: none; max-width: 19em; margin-top: 1em; padding: 0; }
+    .bar nav { gap: 18px; }
+    .menu { flex-direction: column; align-items: flex-start; }
+    .pages { flex-direction: column; font-size: min(10.5vw, 4.4rem); line-height: 1.12; }
+}
+
+/* Phones held sideways: the words fill more of the picture */
+@media (max-height: 500px) {
+    h1 { font-size: min(9vw, 4rem); }
+    :root { --veil: linear-gradient(rgb(255 246 224 / 0.62), rgb(255 246 224 / 0.42) 50px, transparent 100px), linear-gradient(transparent 22%, rgb(7 38 48 / 0.62) 58%, rgb(7 38 48 / 0.78)); }
+    .pages { font-size: 1.9rem; gap: 0 22px; }
+    .elsewhere { gap: 0 20px; }
+    .menu { gap: 0 32px; }
+}
+
+/* 400% zoom: the words run up into the sky */
+@media (max-height: 300px) {
+    :root { --veil: linear-gradient(rgb(255 246 224 / 0.75), rgb(255 246 224 / 0.6) 70px, transparent 90px), linear-gradient(transparent 80px, rgb(7 38 48 / 0.72) 105px); }
+    .lead { padding-top: 115px; }
+}
+
+/* Sections below the hero: the title stays beside its text. Spacing is 8 inside an item, 24 between paragraphs, 48 between items */
+.plain {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 42rem);
+    gap: 24px 64px;
+    padding: 96px max(var(--edge), (100% - 72rem) / 2);
+    background: var(--paper);
+    color: var(--umber);
+    font: 400 1.125rem/1.6 Archivo, "Helvetica Neue", Arial, sans-serif;
+}
+.plain + .plain { border-top: 1px solid rgb(58 33 20 / 0.18); }
+.plain h2 { position: sticky; top: 48px; align-self: start; font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+.plain h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.4; text-wrap: balance; }
+.plain p, .plain li { text-wrap: pretty; }
+.plain a:hover { text-decoration-thickness: 2px; }
+.plain a:focus-visible { outline-color: var(--umber); }
+.body > * + * { margin-top: 24px; }
+.item + .item { margin-top: 48px; }
+.item > * + * { margin-top: 8px; }
+.note { color: #7a4a2e; font-size: 1rem; }
+.body .links { display: flex; flex-wrap: wrap; gap: 0 32px; padding: 0; list-style: none; }
+.links a { display: inline-block; padding: 10px 0; }
+
+@media (max-width: 860px) {
+    .plain { grid-template-columns: minmax(0, 1fr); padding-block: 64px; }
+    .plain h2 { position: static; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+    .reveal { transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+/* reveal.js adds .wait to what is still below the screen */
+@media screen and (prefers-reduced-motion: no-preference) { .wait { opacity: 0; transform: translateY(28px); } }
+@media (prefers-reduced-motion: reduce) { canvas, .menu a { transition: none; } }

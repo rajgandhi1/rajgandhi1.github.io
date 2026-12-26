@@ -67,6 +67,34 @@
 
                 <h2>2025: an infostealer in Blender character rigs</h2>
                 <p>In November 2025, <a href="https://www.morphisec.com/blog/morphisec-thwarts-russian-linked-stealc-v2-campaign-targeting-blender-users-via-malicious-blend-files/">Morphisec reported</a> a campaign that had been active for at least six months, uploading <code>.blend</code> files to marketplaces such as CGTrader. The files carried a Python script named like a normal rig UI script. With Blender’s “Auto Run Python Scripts” setting enabled, opening the file started a chain that installed the StealC V2 infostealer. <a href="https://www.bleepingcomputer.com/news/security/malicious-blender-model-files-deliver-stealc-infostealing-malware/">BleepingComputer</a> reported that Morphisec said no engine on VirusTotal detected the variant it analysed.</p>
+                <p>Blender’s own manual <a href="https://docs.blender.org/manual/en/3.6/advanced/scripting/security.html">states this risk</a>.</p>
+
+                <h2>2026: a Maya worm across 39 sellers on Fab</h2>
+                <p>In June 2026, Thomas Uhlemann of <a href="https://av-comparatives.org/maya-malware-fab-com/">AV-Comparatives reported</a> that 39 sellers on Epic’s Fab marketplace had uploaded Maya binary files infected with a self-replicating worm from the same family as the 2020 “Vaccine”. The sellers were victims too: their own Maya installs had been infected, and the worm spread from there. Epic told AV-Comparatives that Fab’s scanning missed the files because the infection differs in each one. Epic then removed the listings and deployed a new detection tool.</p>
+
+                <h2>December 2026: still happening</h2>
+                <p>In a <a href="https://blenderartists.org/t/warning-blen3d-blen3d-net-blen3d-com-blend-files-with-hidden-stealc-infostealer-malware/1659282">Blender Artists thread</a> from early December 2026, users are still reporting <code>.blend</code> files with a hidden infostealer on a free model website. This is a community report, but it is similar to the 2025 campaign.</p>
+
+                <h2>What the incidents share</h2>
+                <p>The sellers are the carriers. In the 3ds Max, Maya, and Fab cases, the infected files came from people who did not know their own setup was infected. A worm that writes itself into every saved scene turns each working artist into a distributor.</p>
+                <p>Signature scanning keeps falling short. Fab’s scanner missed a worm that antivirus vendors had detected since 2021, because each infected file looks different. The Blender sample passed every VirusTotal engine. Matching known bad strings does not work when the payload changes per file.</p>
+                <p>The fix arrives per application, years later. Autodesk shipped different tools for 3ds Max in 2018 and Maya in 2020. PrusaSlicer added a warning after 2023. Blender has had a prompt for years. Nobody is taking lessons from one application to the next.</p>
+                <p>The warning dialog is a weak point, and not smart enough. All applications ask before running scripts, but users who constantly work with scripts just disable it permanently or find a workaround.</p>
+
+                <h2>What you can do today</h2>
+                <ol>
+                    <li>Blender: keep “Auto Run Python Scripts” off in Preferences, under Save &amp; Load. When a file asks to run scripts, open the Text Editor and read what it embeds before you allow it.</li>
+                    <li>Maya: install Autodesk’s <a href="https://marketplace.autodesk.com/apps/1d8bc874-4a91-45b4-b068-e3bcf7016842">Security Tools for Maya</a>, and check your scripts folder for a <code>vaccine.py</code> you did not put there. Treat <code>.ma</code> and <code>.mb</code> files from outside your team as untrusted.</li>
+                    <li>3ds Max: leave the built-in Scene Security Tools enabled.</li>
+                    <li>Slicers: when a project file warns about a post-processing script you did not add, do not export until you read it.</li>
+                    <li>If you sell assets: scan your own machine first. In the Fab case, the sellers were the first victims.</li>
+                    <li>If you run a marketplace: flag any file that contains an executable script, and show buyers that. This check does not depend on recognising a known payload.</li>
+                </ol>
+
+                <h2>What this leaves out and what comes next</h2>
+                <p>This article covers files that carry scripts. A second class of problem is files that exploit bugs in the software reading them, such as <a href="https://www.zerodayinitiative.com/advisories/ZDI-26-314/">ZDI-26-314</a>, or <a href="https://github.com/advisories/GHSA-9cpj-qc93-vw8v">GHSA-9cpj-qc93-vw8v</a>, which is triggered by a crafted glTF file. Those will need their own articles.</p>
+                <p>It is also limited to incidents with a public source. Studios rarely publish when this happens to them, so the real count is probably much higher.</p>
+                <p>Next, I plan to build a small open source checker that runs in the browser, reads a scene file without opening the application, and lists any code inside it in plain language. It will start with <code>.blend</code>, including the Blender 5 file format, and then Maya scenes. If you have a sample, please share it. If I missed a case, I would love to hear about it.</p>
             </div>
         </article>
     </main>
